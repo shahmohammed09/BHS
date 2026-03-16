@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Welcome</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #C9A84C;
+      --dark: #1a1a2e;
+      --cream: #fdf6ec;
+      --brown: #5c3d2e;
+      --light: #f5f0e8;
+    }
+
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--dark); }
+
+    /* NAV */
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(20,20,40,0.55), rgba(20,20,40,0.55)),
+        url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400') center/cover no-repeat;
+      min-height: 90vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff;
+      position: relative;
+    }
+    .hero-content { max-width: 750px; animation: fadeUp 1s ease; }
+    .hero-tag { letter-spacing: 6px; font-size: 0.8rem; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 4.5rem; line-height: 1.1; margin-bottom: 20px; }
+    .hero p { font-size: 1.15rem; color: #ddd; margin-bottom: 36px; font-weight: 300; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; }
+    .btn-gold { background: var(--gold); color: var(--dark); padding: 14px 36px; text-decoration: none; font-weight: 700; border-radius: 4px; letter-spacing: 1px; transition: all 0.3s; font-size: 0.95rem; }
+    .btn-outline { border: 2px solid #fff; color: #fff; padding: 14px 36px; text-decoration: none; font-weight: 600; border-radius: 4px; letter-spacing: 1px; transition: all 0.3s; }
+    .btn-gold:hover { background: #e5c060; transform: translateY(-2px); }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* BOOKING BAR */
+    .booking-bar {
+      background: var(--dark);
+      padding: 28px 60px;
+      display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap;
+    }
+    .booking-bar label { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; display: block; margin-bottom: 6px; text-transform: uppercase; }
+    .booking-bar input, .booking-bar select {
+      padding: 10px 16px; border: 1px solid #444; background: #2a2a4a; color: #fff;
+      border-radius: 4px; font-size: 0.95rem; min-width: 160px;
+    }
+    .book-now { background: var(--gold); color: var(--dark); padding: 12px 32px; border: none; font-weight: 700; font-size: 1rem; cursor: pointer; border-radius: 4px; letter-spacing: 1px; transition: background 0.3s; }
+    .book-now:hover { background: #e5c060; }
+
+    /* FEATURES */
+    .features { display: flex; justify-content: center; gap: 40px; padding: 70px 60px; flex-wrap: wrap; background: var(--light); }
+    .feat-card { text-align: center; max-width: 200px; }
+    .feat-icon { font-size: 2.8rem; margin-bottom: 14px; }
+    .feat-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--brown); margin-bottom: 8px; }
+    .feat-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+    /* ROOMS */
+    .section { padding: 80px 60px; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-family: 'Playfair Display', serif; font-size: 2.6rem; color: var(--dark); }
+    .section-title p { color: #888; margin-top: 10px; font-size: 1rem; }
+    .gold-line { width: 60px; height: 3px; background: var(--gold); margin: 12px auto; }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .room-card { border-radius: 10px; overflow: hidden; box-shadow: 0 6px 30px rgba(0,0,0,0.1); background: #fff; transition: transform 0.3s, box-shadow 0.3s; }
+    .room-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.18); }
+    .room-card img { width: 100%; height: 220px; object-fit: cover; }
+    .room-info { padding: 22px; }
+    .room-info h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 8px; }
+    .room-info p { color: #777; font-size: 0.9rem; line-height: 1.6; margin-bottom: 14px; }
+    .room-price { color: var(--gold); font-size: 1.1rem; font-weight: 700; }
+    .room-btn { display: inline-block; margin-top: 12px; background: var(--dark); color: #fff; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; transition: background 0.3s; }
+    .room-btn:hover { background: var(--gold); color: var(--dark); }
+
+    /* GALLERY STRIP */
+    .gallery-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .gallery-strip img { width: 100%; height: 220px; object-fit: cover; transition: opacity 0.3s; }
+    .gallery-strip img:hover { opacity: 0.8; }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--dark); padding: 80px 60px; }
+    .testimonials .section-title h2 { color: var(--cream); }
+    .testimonials .section-title p { color: #aaa; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+    .testi-card { background: #2a2a4a; padding: 30px; border-radius: 10px; border-top: 3px solid var(--gold); }
+    .testi-card p { color: #ccc; font-style: italic; line-height: 1.7; margin-bottom: 20px; font-size: 0.95rem; }
+    .testi-author { color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 12px; }
+
+    /* FOOTER */
+    footer { background: #111; color: #aaa; padding: 50px 60px 30px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 40px; }
+    .footer-col h4 { color: var(--gold); font-size: 1rem; letter-spacing: 2px; margin-bottom: 16px; text-transform: uppercase; }
+    .footer-col p, .footer-col a { font-size: 0.9rem; color: #888; line-height: 1.9; text-decoration: none; display: block; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid #333; padding-top: 20px; text-align: center; font-size: 0.85rem; color: #555; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <p class="hero-tag">✦ Luxury Redefined ✦</p>
+    <h1>Welcome to BHS Hotel</h1>
+    <p>Experience world-class hospitality in the heart of the city. Where every stay is a cherished memory.</p>
+    <div class="hero-btns">
+      <a href="booking.html" class="btn-gold">Book Your Stay</a>
+      <a href="rooms.html" class="btn-outline">Explore Rooms</a>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING BAR -->
+<div class="booking-bar">
+  <div>
+    <label>Check In</label>
+    <input type="date" id="checkin">
+  </div>
+  <div>
+    <label>Check Out</label>
+    <input type="date" id="checkout">
+  </div>
+  <div>
+    <label>Guests</label>
+    <select>
+      <option>1 Adult</option>
+      <option>2 Adults</option>
+      <option>2 Adults, 1 Child</option>
+      <option>Family (4)</option>
+    </select>
+  </div>
+  <div>
+    <label>Room Type</label>
+    <select>
+      <option>Any Room</option>
+      <option>Deluxe Room</option>
+      <option>Suite</option>
+      <option>Presidential Suite</option>
+    </select>
+  </div>
+  <button class="book-now" onclick="location.href='booking.html'">Check Availability</button>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feat-card">
+    <div class="feat-icon">🌟</div>
+    <h3>5-Star Service</h3>
+    <p>Our staff is dedicated to making every moment perfect for you.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">🍽️</div>
+    <h3>Fine Dining</h3>
+    <p>World-class chefs preparing exquisite cuisine from across the globe.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">🏊</div>
+    <h3>Infinity Pool</h3>
+    <p>Swim with a breathtaking view of the city skyline.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">💆</div>
+    <h3>Luxury Spa</h3>
+    <p>Rejuvenate your body and soul in our award-winning spa.</p>
+  </div>
+  <div class="feat-card">
+    <div class="feat-icon">🚗</div>
+    <h3>Valet Parking</h3>
+    <p>Complimentary valet service for all our esteemed guests.</p>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<div class="section">
+  <div class="section-title">
+    <h2>Our Rooms & Suites</h2>
+    <div class="gold-line"></div>
+    <p>Thoughtfully designed spaces for the ultimate comfort</p>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600" alt="Deluxe Room">
+      <div class="room-info">
+        <h3>Deluxe Room</h3>
+        <p>Spacious room with king-size bed, city view, and premium amenities.</p>
+        <div class="room-price">₹8,500 / night</div>
+        <a href="rooms.html" class="room-btn">View Details</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600" alt="Junior Suite">
+      <div class="room-info">
+        <h3>Junior Suite</h3>
+        <p>Elegant suite with separate sitting area and panoramic views.</p>
+        <div class="room-price">₹14,000 / night</div>
+        <a href="rooms.html" class="room-btn">View Details</a>
+      </div>
+    </div>
+    <div class="room-card">
+      <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Presidential Suite">
+      <div class="room-info">
+        <h3>Presidential Suite</h3>
+        <p>The pinnacle of luxury — private terrace, butler service & jacuzzi.</p>
+        <div class="room-price">₹42,000 / night</div>
+        <a href="rooms.html" class="room-btn">View Details</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip">
+  <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=400" alt="hotel lobby">
+  <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=400" alt="pool">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="dining">
+  <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400" alt="spa">
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+  <div class="section-title">
+    <h2>What Our Guests Say</h2>
+    <div class="gold-line"></div>
+    <p>Real experiences from our valued guests</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"BHS Hotel exceeded all our expectations. The room was stunning, the food was incredible, and the staff treated us like royalty!"</p>
+      <div class="testi-author">— Priya Sharma, Mumbai</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Absolutely wonderful experience. The spa is world-class and the infinity pool view at sunset is something I'll never forget."</p>
+      <div class="testi-author">— Rahul Verma, Delhi</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Perfect for our anniversary! The team arranged everything beautifully. BHS Hotel is now our go-to luxury destination."</p>
+      <div class="testi-author">— Anjali & Rohan, Hyderabad</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>BHS Hotel</h4>
+      <p>A world-class luxury hotel offering unforgettable experiences since 2005.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="rooms.html">Rooms & Suites</a>
+      <a href="dining.html">Dining</a>
+      <a href="amenities.html">Amenities</a>
+      <a href="events.html">Events</a>
+      <a href="offers.html">Special Offers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="spa.html">Spa & Wellness</a>
+      <a href="wedding.html">Weddings</a>
+      <a href="conference.html">Conferences</a>
+      <a href="faq.html">FAQs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 123 BHS Boulevard, Hyderabad</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bad3d4dcd5fad8d2c9d2d5cedfd694d9d5d7">[email&#160;protected]</a></p>
+      <p>🕐 24/7 Concierge</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 BHS Hotel. All rights reserved. | Designed with ❤️</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Set default dates
+  const today = new Date()

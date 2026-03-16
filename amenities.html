@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Amenities</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --brown:#5c3d2e; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    .page-banner {
+      background: linear-gradient(rgba(20,20,40,0.6), rgba(20,20,40,0.6)),
+        url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1400') center/cover;
+      padding:100px 60px; text-align:center; color:#fff;
+    }
+    .page-banner h1 { font-family:'Playfair Display',serif; font-size:3.5rem; margin-bottom:12px; }
+    .page-banner p { color:#ccc; font-size:1.1rem; }
+    .breadcrumb { color:var(--gold); font-size:0.9rem; margin-bottom:10px; }
+    .breadcrumb a { color:var(--gold); text-decoration:none; }
+
+    .section { padding:80px 60px; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .section-title p { color:#888; margin-top:8px; }
+
+    .amenity-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .amenity-card {
+      background:#fff; border-radius:12px; overflow:hidden;
+      box-shadow:0 4px 20px rgba(0,0,0,0.08);
+      transition:transform 0.3s, box-shadow 0.3s;
+    }
+    .amenity-card:hover { transform:translateY(-6px); box-shadow:0 10px 40px rgba(0,0,0,0.15); }
+    .amenity-card img { width:100%; height:220px; object-fit:cover; }
+    .amenity-body { padding:24px; }
+    .amenity-icon { font-size:2.2rem; margin-bottom:10px; }
+    .amenity-body h3 { font-family:'Playfair Display',serif; font-size:1.3rem; margin-bottom:8px; color:var(--dark); }
+    .amenity-body p { color:#777; font-size:0.92rem; line-height:1.7; }
+    .amenity-tag { display:inline-block; background:var(--light); color:var(--brown); font-size:0.78rem; padding:3px 12px; border-radius:20px; margin-top:12px; font-weight:600; }
+
+    .highlight-row { display:flex; align-items:center; gap:60px; margin-bottom:80px; flex-wrap:wrap; }
+    .highlight-row.reverse { flex-direction:row-reverse; }
+    .highlight-img { flex:1; min-width:280px; border-radius:12px; overflow:hidden; }
+    .highlight-img img { width:100%; height:360px; object-fit:cover; }
+    .highlight-text { flex:1; min-width:280px; }
+    .highlight-text h2 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:16px; }
+    .highlight-text p { color:#777; line-height:1.8; font-size:0.97rem; margin-bottom:20px; }
+    .highlight-list { list-style:none; }
+    .highlight-list li { padding:6px 0; color:#555; font-size:0.93rem; }
+    .highlight-list li::before { content:"✦ "; color:var(--gold); font-size:0.8rem; }
+
+    .stats-bar { background:var(--dark); padding:50px 60px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:30px; }
+    .stat { text-align:center; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:3rem; color:var(--gold); font-weight:700; }
+    .stat-label { color:#aaa; font-size:0.9rem; letter-spacing:2px; text-transform:uppercase; margin-top:6px; }
+
+    footer { background:#111; color:#aaa; padding:50px 60px 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-bottom:40px; }
+    .footer-col h4 { color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:16px; text-transform:uppercase; }
+    .footer-col a { font-size:0.9rem; color:#888; text-decoration:none; display:block; line-height:1.9; }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-col p { font-size:0.9rem; color:#888; line-height:1.9; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<div class="page-banner">
+  <p class="breadcrumb"><a href="index.html">Home</a> › Amenities</p>
+  <h1>Hotel Amenities</h1>
+  <p>Everything you need for an extraordinary stay</p>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <h2>World-Class Facilities</h2>
+    <div class="gold-line"></div>
+    <p>Experience luxury at every turn</p>
+  </div>
+  <div class="amenity-grid">
+    <div class="amenity-card">
+      <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600" alt="Pool">
+      <div class="amenity-body">
+        <div class="amenity-icon">🏊</div>
+        <h3>Infinity Pool</h3>
+        <p>Our rooftop infinity pool offers a breathtaking panoramic view of the city skyline. Open 6 AM to 10 PM.</p>
+        <span class="amenity-tag">Open Daily</span>
+      </div>
+    </div>
+    <div class="amenity-card">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600" alt="Spa">
+      <div class="amenity-body">
+        <div class="amenity-icon">💆</div>
+        <h3>Luxury Spa</h3>
+        <p>Award-winning spa with 12 treatment rooms, steam rooms, sauna, and holistic wellness therapies.</p>
+        <span class="amenity-tag">By Appointment</span>
+      </div>
+    </div>
+    <div class="amenity-card">
+      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600" alt="Gym">
+      <div class="amenity-body">
+        <div class="amenity-icon">🏋️</div>
+        <h3>Fitness Center</h3>
+        <p>State-of-the-art equipment, personal trainers, yoga studio, and daily fitness classes for all levels.</p>
+        <span class="amenity-tag">24/7 Access</span>
+      </div>
+    </div>
+    <div class="amenity-card">
+      <img src="https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=600" alt="Concierge">
+      <div class="amenity-body">
+        <div class="amenity-icon">🤵</div>
+        <h3>Concierge Service</h3>
+        <p>Our dedicated concierge team is available 24/7 to assist with reservations, tours, and special requests.</p>
+        <span class="amenity-tag">24/7</span>
+      </div>
+    </div>
+    <div class="amenity-card">
+      <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600" alt="Business">
+      <div class="amenity-body">
+        <div class="amenity-icon">💼</div>
+        <h3>Business Center</h3>
+        <p>Fully equipped with high-speed internet, printers, and private meeting pods for the business traveler.</p>
+        <span class="amenity-tag">Open Daily</span>
+      </div>
+    </div>
+    <div class="amenity-card">
+      <img src="https://images.unsplash.com/photo-1621293954908-907159247fc8?w=600" alt="Kids Club">
+      <div class="amenity-body">
+        <div class="amenity-icon">🧒</div>
+        <h3>Kids Club</h3>
+        <p>A supervised fun zone for children with games, arts, and activities — so parents can relax.</p>
+        <span class="amenity-tag">Ages 4-12</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">12</div><div class="stat-label">Spa Rooms</div></div>
+  <div class="stat"><div class="stat-num">5</div><div class="stat-label">Restaurants</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Pools</div></div>
+  <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Staff Members</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Room Service</div></div>
+</div>
+
+<div class="section" style="background:var(--light);">
+  <div class="highlight-row">
+    <div class="highlight-img"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700" alt="Spa"></div>
+    <div class="highlight-text">
+      <h2>Award-Winning Spa & Wellness</h2>
+      <p>Our spa is recognized as one of the finest in the region. Whether you seek deep relaxation or a full rejuvenation journey, our therapists are trained in ancient and modern techniques.</p>
+      <ul class="highlight-list">
+        <li>Aromatherapy & Hot Stone Massage</li>
+        <li>Ayurvedic Treatments</li>
+        <li>Couples Spa Packages</li>
+        <li>Hydrotherapy Pools</li>
+        <li>Steam & Sauna Rooms</li>
+      </ul>
+    </div>
+  </div>
+  <div class="highlight-row reverse">
+    <div class="highlight-img"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700" alt="Gym"></div>
+    <div class="highlight-text">
+      <h2>Premier Fitness Experience</h2>
+      <p>Our 5,000 sq ft fitness center is equipped with the latest machines, free weights, and cardio equipment. Dedicated personal trainers create customized workout plans for your goals.</p>
+      <ul class="highlight-list">
+        <li>Latest Technogym Equipment</li>
+        <li>Yoga & Meditation Studio</li>
+        <li>Daily Group Classes</li>
+        <li>Personal Training Sessions</li>
+        <li>Nutrition Consultation</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>BHS Hotel</h4><p>Luxury hospitality since 2005.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="amenities.html">Amenities</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="spa.html">Spa</a><a href="wedding.html">Weddings</a><a href="conference.html">Conferences</a></div>
+    <div class="footer-col"><h4>Contact</h4><p>📍 123 BHS Boulevard, Hyderabad</p><p>📞 +91 98765 43210</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved.</p></div>
+</footer>
+</body>
+</html>

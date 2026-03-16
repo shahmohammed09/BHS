@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Spa & Wellness</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --brown:#5c3d2e; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    .hero {
+      background: linear-gradient(rgba(10,10,25,0.6), rgba(10,10,25,0.6)),
+        url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1400') center/cover;
+      padding:120px 60px; text-align:center; color:#fff;
+    }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:3.8rem; margin-bottom:16px; }
+    .hero p { color:#ddd; font-size:1.1rem; max-width:600px; margin:0 auto 30px; line-height:1.8; }
+    .btn-gold { background:var(--gold); color:var(--dark); padding:14px 36px; border:none; cursor:pointer; font-weight:700; border-radius:4px; font-size:1rem; letter-spacing:1px; }
+
+    .section { padding:80px 60px; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .section-title p { color:#888; margin-top:8px; }
+
+    .treatments-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .treatment-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform 0.3s; }
+    .treatment-card:hover { transform:translateY(-5px); }
+    .treatment-card img { width:100%; height:200px; object-fit:cover; }
+    .treat-body { padding:24px; }
+    .treat-body h3 { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:8px; }
+    .treat-body p { color:#777; font-size:0.9rem; line-height:1.6; margin-bottom:14px; }
+    .treat-footer { display:flex; justify-content:space-between; align-items:center; }
+    .treat-duration { color:#aaa; font-size:0.85rem; }
+    .treat-price { color:var(--gold); font-weight:700; font-size:1rem; }
+    .book-treat { background:var(--dark); color:#fff; padding:7px 18px; border:none; border-radius:4px; cursor:pointer; font-size:0.85rem; transition:background 0.3s; }
+    .book-treat:hover { background:var(--gold); color:var(--dark); }
+
+    .spa-experience { background:var(--dark); padding:80px 60px; display:flex; gap:60px; align-items:center; flex-wrap:wrap; }
+    .spa-img { flex:1; min-width:280px; border-radius:12px; overflow:hidden; }
+    .spa-img img { width:100%; height:400px; object-fit:cover; }
+    .spa-text { flex:1; min-width:280px; }
+    .spa-text h2 { font-family:'Playfair Display',serif; font-size:2.2rem; color:#fff; margin-bottom:16px; }
+    .spa-text p { color:#aaa; line-height:1.8; margin-bottom:20px; font-size:0.97rem; }
+    .spa-perks { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .spa-perk { background:#2a2a4a; padding:14px 18px; border-radius:8px; display:flex; gap:10px; align-items:center; }
+    .spa-perk span { font-size:1.4rem; }
+    .spa-perk p { color:#ccc; font-size:0.88rem; margin:0; }
+
+    footer { background:#111; color:#aaa; padding:50px 60px 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-bottom:40px; }
+    .footer-col h4 { color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:16px; text-transform:uppercase; }
+    .footer-col a { font-size:0.9rem; color:#888; text-decoration:none; display:block; line-height:1.9; }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-col p { font-size:0.9rem; color:#888; line-height:1.9; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<div class="hero">
+  <h1>Spa & Wellness</h1>
+  <p>Escape the world and enter a sanctuary of peace, beauty, and total rejuvenation at BHS Spa.</p>
+  <button class="btn-gold">Book a Treatment</button>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <h2>Our Treatments</h2>
+    <div class="gold-line"></div>
+    <p>Handcrafted wellness experiences for your body and soul</p>
+  </div>
+  <div class="treatments-grid">
+    <div class="treatment-card">
+      <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600" alt="Massage">
+      <div class="treat-body">
+        <h3>Deep Tissue Massage</h3>
+        <p>A therapeutic massage targeting muscle tension and chronic pain with firm, focused strokes.</p>
+        <div class="treat-footer">
+          <span class="treat-duration">⏱ 60 / 90 min</span>
+          <span class="treat-price">₹3,500</span>
+          <button class="book-treat">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600" alt="Facial">
+      <div class="treat-body">
+        <h3>Royal Facial</h3>
+        <p>A luxurious facial using 24K gold serum, vitamin C, and hyaluronic acid for glowing skin.</p>
+        <div class="treat-footer">
+          <span class="treat-duration">⏱ 75 min</span>
+          <span class="treat-price">₹4,200</span>
+          <button class="book-treat">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600" alt="Couples">
+      <div class="treat-body">
+        <h3>Couples Retreat</h3>
+        <p>A romantic spa package for two — side-by-side massages, rose bath, and champagne.</p>
+        <div class="treat-footer">
+          <span class="treat-duration">⏱ 120 min</span>
+          <span class="treat-price">₹9,800</span>
+          <button class="book-treat">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <img src="https://images.unsplash.com/photo-1527525443983-6e60c75fff46?w=600" alt="Ayurveda">
+      <div class="treat-body">
+        <h3>Ayurvedic Abhyanga</h3>
+        <p>Traditional full-body oil massage using warm herbal oils tailored to your dosha type.</p>
+        <div class="treat-footer">
+          <span class="treat-duration">⏱ 90 min</span>
+          <span class="treat-price">₹5,500</span>
+          <button class="book-treat">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600" alt="Hot Stone">
+      <div class="treat-body">
+        <h3>Hot Stone Therapy</h3>
+        <p>Smooth heated basalt stones placed on key body points to melt tension and relax muscles.</p>
+        <div class="treat-footer">
+          <span class="treat-duration">⏱ 75 min</span>
+          <span class="treat-price">₹4,800</span>
+          <button class="book-treat">Book</button>
+        </div>
+      </div>
+    </div>
+    <div class="treatment-card">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Yoga">
+      <div class="treat-body">
+        <h3>Yoga & Meditation</h3>
+        <p>Private guided yoga sessions with a certified yogi — indoors or on our serene terrace garden.</p>
+        <div class="treat-footer">
+          <span class="treat-duration">⏱ 60 min</span>
+          <span class="treat-price">₹2,500</span>
+          <button class="book-treat">Book</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="spa-experience">
+  <div class="spa-img"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700" alt="Spa"></div>
+  <div class="spa-text">
+    <h2>The BHS Spa Experience</h2>
+    <p>Our 8,000 sq ft spa facility is an oasis of calm. With 12 private treatment rooms, a couples suite, hydrotherapy pools, steam rooms, saunas, and a relaxation lounge, every corner is designed for your comfort.</p>
+    <div class="spa-perks">
+      <div class="spa-perk"><span>🌿</span><p>Natural & Organic Products</p></div>
+      <div class="spa-perk"><span>👨‍⚕️</span><p>Certified Therapists</p></div>
+      <div class="spa-perk"><span>🛁</span><p>Hydrotherapy Pools</p></div>
+      <div class="spa-perk"><span>🧖</span><p>Steam & Sauna Rooms</p></div>
+      <div class="spa-perk"><span>🕯️</span><p>Aromatherapy Suite</p></div>
+      <div class="spa-perk"><span>🍵</span><p>Herbal Tea Lounge</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>BHS Hotel</h4><p>Luxury hospitality since 2005.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="amenities.html">Amenities</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="spa.html">Spa</a><a href="wedding.html">Weddings</a><a href="conference.html">Conferences</a></div>
+    <div class="footer-col"><h4>Contact</h4><p>📍 123 BHS Boulevard, Hyderabad</p><p>📞 +91 98765 43210</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved.</p></div>
+</footer>
+</body>
+</html>

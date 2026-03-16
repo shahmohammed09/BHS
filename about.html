@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - About Us</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --brown:#5c3d2e; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    .page-banner {
+      background: linear-gradient(rgba(20,20,40,0.6), rgba(20,20,40,0.6)),
+        url('https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=1400') center/cover;
+      padding:100px 60px; text-align:center; color:#fff;
+    }
+    .page-banner h1 { font-family:'Playfair Display',serif; font-size:3.5rem; margin-bottom:12px; }
+    .page-banner p { color:#ccc; font-size:1.1rem; }
+    .breadcrumb { color:var(--gold); font-size:0.9rem; margin-bottom:10px; }
+    .breadcrumb a { color:var(--gold); text-decoration:none; }
+
+    .section { padding:80px 60px; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px 0; }
+    .gold-line.center { margin:12px auto; }
+
+    .about-intro { display:flex; gap:60px; align-items:center; flex-wrap:wrap; }
+    .about-img { flex:1; min-width:280px; }
+    .about-img img { width:100%; border-radius:12px; box-shadow:0 10px 40px rgba(0,0,0,0.15); }
+    .about-text { flex:1; min-width:280px; }
+    .about-text h2 { font-family:'Playfair Display',serif; font-size:2.2rem; margin-bottom:16px; }
+    .about-text p { color:#777; line-height:1.9; margin-bottom:16px; font-size:0.97rem; }
+
+    .values-section { background:var(--dark); padding:80px 60px; }
+    .values-section .section-title h2 { color:#fff; font-family:'Playfair Display',serif; font-size:2.4rem; text-align:center; }
+    .values-section .section-title p { color:#aaa; text-align:center; margin-top:8px; }
+    .values-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; margin-top:50px; }
+    .value-card { background:#2a2a4a; padding:30px; border-radius:10px; text-align:center; border-bottom:3px solid var(--gold); }
+    .value-icon { font-size:2.5rem; margin-bottom:16px; }
+    .value-card h3 { color:var(--gold); font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:10px; }
+    .value-card p { color:#aaa; font-size:0.9rem; line-height:1.7; }
+
+    .team-section { padding:80px 60px; background:var(--light); }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:30px; }
+    .team-card { background:#fff; border-radius:12px; overflow:hidden; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform 0.3s; }
+    .team-card:hover { transform:translateY(-5px); }
+    .team-card img { width:100%; height:220px; object-fit:cover; object-position:top; }
+    .team-info { padding:20px; }
+    .team-info h3 { font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--dark); margin-bottom:4px; }
+    .team-info p { color:var(--gold); font-size:0.85rem; letter-spacing:1px; margin-bottom:8px; }
+    .team-info span { color:#888; font-size:0.85rem; }
+
+    .timeline { padding:80px 60px; }
+    .timeline h2 { font-family:'Playfair Display',serif; font-size:2.4rem; text-align:center; margin-bottom:10px; }
+    .timeline-items { max-width:700px; margin:50px auto 0; position:relative; }
+    .timeline-items::before { content:''; position:absolute; left:50%; top:0; bottom:0; width:2px; background:var(--gold); transform:translateX(-50%); }
+    .tl-item { display:flex; gap:30px; margin-bottom:40px; align-items:flex-start; }
+    .tl-item.right { flex-direction:row-reverse; }
+    .tl-year { background:var(--gold); color:var(--dark); font-weight:700; padding:6px 14px; border-radius:4px; font-size:0.9rem; min-width:60px; text-align:center; position:relative; z-index:1; }
+    .tl-content { background:#fff; padding:20px; border-radius:8px; box-shadow:0 4px 15px rgba(0,0,0,0.08); flex:1; }
+    .tl-content h4 { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:6px; color:var(--dark); }
+    .tl-content p { color:#777; font-size:0.88rem; line-height:1.6; }
+
+    footer { background:#111; color:#aaa; padding:50px 60px 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-bottom:40px; }
+    .footer-col h4 { color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:16px; text-transform:uppercase; }
+    .footer-col a { font-size:0.9rem; color:#888; text-decoration:none; display:block; line-height:1.9; }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-col p { font-size:0.9rem; color:#888; line-height:1.9; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<div class="page-banner">
+  <p class="breadcrumb"><a href="index.html">Home</a> › About Us</p>
+  <h1>Our Story</h1>
+  <p>Two decades of crafting extraordinary hospitality experiences</p>
+</div>
+
+<div class="section">
+  <div class="about-intro">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=700" alt="BHS Hotel Exterior">
+    </div>
+    <div class="about-text">
+      <h2>Welcome to BHS Hotel</h2>
+      <div class="gold-line"></div>
+      <p>Founded in 2005, BHS Hotel has been synonymous with luxury, elegance, and exceptional service. Nestled in the heart of Hyderabad, our hotel stands as an iconic landmark that has welcomed guests from across the globe.</p>
+      <p>BHS stands for Beauty, Hospitality, and Service — three pillars that define every aspect of our operations. From our thoughtfully designed rooms to our award-winning restaurants, every detail is crafted with love and dedication.</p>
+      <p>Our team of over 200 dedicated professionals work tirelessly to ensure that each guest leaves with a smile and a heart full of memories. We don't just offer a stay — we offer an experience that lasts a lifetime.</p>
+    </div>
+  </div>
+</div>
+
+<div class="values-section">
+  <div class="section-title">
+    <h2>Our Core Values</h2>
+    <div class="gold-line center" style="margin:12px auto;"></div>
+    <p>The principles that guide everything we do</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">💎</div>
+      <h3>Excellence</h3>
+      <p>We pursue perfection in every service, every room, and every meal we serve.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🤝</div>
+      <h3>Integrity</h3>
+      <p>Honest, transparent, and genuine in all our dealings with guests and partners.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">🌱</div>
+      <h3>Sustainability</h3>
+      <p>Committed to eco-friendly practices and reducing our environmental footprint.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">❤️</div>
+      <h3>Care</h3>
+      <p>We treat every guest like family — with warmth, respect, and genuine care.</p>
+    </div>
+  </div>
+</div>
+
+<div class="team-section">
+  <div class="section-title">
+    <h2>Meet Our Leadership</h2>
+    <div class="gold-line" style="width:60px;height:3px;background:var(--gold);margin:12px auto;"></div>
+    <p>The visionaries behind BHS Hotel</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="CEO">
+      <div class="team-info">
+        <h3>Arjun Mehta</h3>
+        <p>CEO & Founder</p>
+        <span>"Hospitality is a calling."</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="GM">
+      <div class="team-info">
+        <h3>Priya Nair</h3>
+        <p>General Manager</p>
+        <span>"Every guest is a story."</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" alt="Chef">
+      <div class="team-info">
+        <h3>Vikram Rao</h3>
+        <p>Executive Chef</p>
+        <span>"Food is my love language."</span>
+      </div>
+    </div>
+    <div class="team-card">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400" alt="Spa">
+      <div class="team-info">
+        <h3>Sneha Kapoor</h3>
+        <p>Spa Director</p>
+        <span>"Wellness is a journey."</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="timeline">
+  <h2>Our Journey</h2>
+  <div class="gold-line" style="width:60px;height:3px;background:var(--gold);margin:12px auto 0;"></div>
+  <div class="timeline-items">
+    <div class="tl-item">
+      <div class="tl-year">2005</div>
+      <div class="tl-content"><h4>Grand Opening</h4><p>BHS Hotel opens its doors in Hyderabad with 80 rooms and a vision for luxury.</p></div>
+    </div>
+    <div class="tl-item right">
+      <div class="tl-year">2009</div>
+      <div class="tl-content"><h4>First Award</h4><p>Named "Best Luxury Hotel in South India" by Travel & Hospitality Magazine.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2013</div>
+      <div class="tl-content"><h4>Spa Wing Added</h4><p>Launched our award-winning 12-room spa and wellness center.</p></div>
+    </div>
+    <div class="tl-item right">
+      <div class="tl-year">2018</div>
+      <div class="tl-content"><h4>Rooftop Expansion</h4><p>Opened Blu Horizon restaurant and Sky Bar on our rooftop.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2024</div>
+      <div class="tl-content"><h4>Presidential Suite</h4><p>Unveiled our iconic Presidential Suite — the most luxurious suite in the city.</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>BHS Hotel</h4><p>Luxury hospitality since 2005.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="about.html">About</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="spa.html">Spa</a><a href="wedding.html">Weddings</a><a href="conference.html">Conferences</a></div>
+    <div class="footer-col"><h4>Contact</h4><p>📍 123 BHS Boulevard, Hyderabad</p><p>📞 +91 98765 43210</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved.</p></div>
+</footer>
+</body>
+</html>

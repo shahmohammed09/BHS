@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Weddings & Events</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    .hero {
+      background: linear-gradient(rgba(10,10,25,0.55), rgba(10,10,25,0.55)),
+        url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1400') center/cover;
+      padding:130px 60px; text-align:center; color:#fff;
+    }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:4rem; margin-bottom:16px; }
+    .hero p { color:#ddd; font-size:1.15rem; max-width:620px; margin:0 auto 30px; line-height:1.8; }
+    .btn-gold { background:var(--gold); color:var(--dark); padding:14px 36px; border:none; cursor:pointer; font-weight:700; border-radius:4px; font-size:1rem; }
+
+    .section { padding:80px 60px; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .section-title p { color:#888; margin-top:8px; }
+
+    .venues-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:40px; }
+    .venue-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 6px 30px rgba(0,0,0,0.1); transition:transform 0.3s; }
+    .venue-card:hover { transform:translateY(-5px); }
+    .venue-card img { width:100%; height:260px; object-fit:cover; }
+    .venue-body { padding:28px; }
+    .venue-tag { background:var(--gold); color:var(--dark); font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:20px; display:inline-block; margin-bottom:12px; }
+    .venue-body h3 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:10px; }
+    .venue-body p { color:#777; line-height:1.7; margin-bottom:16px; font-size:0.95rem; }
+    .venue-specs { display:flex; gap:20px; flex-wrap:wrap; margin-bottom:18px; }
+    .spec { background:var(--light); padding:6px 14px; border-radius:20px; font-size:0.82rem; color:#555; }
+    .enquire-btn { background:var(--dark); color:#fff; padding:10px 26px; border:none; border-radius:4px; cursor:pointer; font-size:0.9rem; letter-spacing:1px; transition:background 0.3s; }
+    .enquire-btn:hover { background:var(--gold); color:var(--dark); }
+
+    .packages-section { background:var(--dark); padding:80px 60px; }
+    .packages-section .section-title h2 { color:#fff; }
+    .packages-section .section-title p { color:#aaa; }
+    .packages-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .pkg-card { background:#2a2a4a; border-radius:12px; padding:32px; text-align:center; border-top:3px solid var(--gold); transition:transform 0.3s; }
+    .pkg-card:hover { transform:translateY(-5px); }
+    .pkg-card h3 { font-family:'Playfair Display',serif; font-size:1.4rem; color:#fff; margin-bottom:8px; }
+    .pkg-price { color:var(--gold); font-size:1.8rem; font-weight:700; margin:16px 0; }
+    .pkg-price span { font-size:0.9rem; color:#aaa; font-weight:400; }
+    .pkg-features { list-style:none; margin:20px 0; }
+    .pkg-features li { color:#ccc; font-size:0.88rem; padding:6px 0; border-bottom:1px solid #3a3a5a; }
+    .pkg-features li::before { content:"✦ "; color:var(--gold); }
+    .pkg-btn { background:var(--gold); color:var(--dark); padding:10px 28px; border:none; border-radius:4px; cursor:pointer; font-weight:700; margin-top:10px; transition:background 0.3s; }
+    .pkg-btn:hover { background:#e5c060; }
+
+    footer { background:#111; color:#aaa; padding:50px 60px 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-bottom:40px; }
+    .footer-col h4 { color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:16px; text-transform:uppercase; }
+    .footer-col a { font-size:0.9rem; color:#888; text-decoration:none; display:block; line-height:1.9; }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-col p { font-size:0.9rem; color:#888; line-height:1.9; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<div class="hero">
+  <h1>Weddings & Events</h1>
+  <p>Create magical moments at BHS Hotel — where every celebration becomes a timeless memory.</p>
+  <button class="btn-gold" onclick="location.href='contact.html'">Plan Your Event</button>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <h2>Our Event Venues</h2>
+    <div class="gold-line"></div>
+    <p>Stunning spaces for every occasion</p>
+  </div>
+  <div class="venues-grid">
+    <div class="venue-card">
+      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=700" alt="Grand Ballroom">
+      <div class="venue-body">
+        <span class="venue-tag">🏆 Premier</span>
+        <h3>The Grand Ballroom</h3>
+        <p>Our flagship ballroom seats up to 600 guests in a breathtaking setting with crystal chandeliers, marble floors, and a grand stage.</p>
+        <div class="venue-specs">
+          <span class="spec">👥 Up to 600</span>
+          <span class="spec">📐 5,000 sq ft</span>
+          <span class="spec">🎪 Stage & AV</span>
+        </div>
+        <button class="enquire-btn" onclick="location.href='contact.html'">Enquire Now</button>
+      </div>
+    </div>
+    <div class="venue-card">
+      <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700" alt="Garden">
+      <div class="venue-body">
+        <span class="venue-tag">🌸 Outdoor</span>
+        <h3>The Royal Garden</h3>
+        <p>A lush 2-acre garden with manicured lawns, fairy lights, and a romantic fountain — perfect for outdoor weddings and cocktail events.</p>
+        <div class="venue-specs">
+          <span class="spec">👥 Up to 300</span>
+          <span class="spec">📐 2 acres</span>
+          <span class="spec">🌿 Outdoor</span>
+        </div>
+        <button class="enquire-btn" onclick="location.href='contact.html'">Enquire Now</button>
+      </div>
+    </div>
+    <div class="venue-card">
+      <img src="https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d?w=700" alt="Terrace">
+      <div class="venue-body">
+        <span class="venue-tag">🌙 Rooftop</span>
+        <h3>Sky Terrace</h3>
+        <p>An intimate rooftop terrace with city views, perfect for smaller weddings, cocktail parties, and corporate soirees under the stars.</p>
+        <div class="venue-specs">
+          <span class="spec">👥 Up to 120</span>
+          <span class="spec">🌆 City View</span>
+          <span class="spec">🎵 DJ/Live Music</span>
+        </div>
+        <button class="enquire-btn" onclick="location.href='contact.html'">Enquire Now</button>
+      </div>
+    </div>
+    <div class="venue-card">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700" alt="Conference">
+      <div class="venue-body">
+        <span class="venue-tag">💼 Corporate</span>
+        <h3>Executive Boardroom</h3>
+        <p>A sleek boardroom for high-level meetings and corporate events with cutting-edge AV equipment and personalized catering.</p>
+        <div class="venue-specs">
+          <span class="spec">👥 Up to 30</span>
+          <span class="spec">📽️ AV Equipped</span>
+          <span class="spec">☕ Catering Incl.</span>
+        </div>
+        <button class="enquire-btn" onclick="location.href='contact.html'">Enquire Now</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="packages-section">
+  <div class="section-title">
+    <h2>Wedding Packages</h2>
+    <div class="gold-line"></div>
+    <p>Tailored packages to make your big day perfect</p>
+  </div>
+  <div class="packages-grid">
+    <div class="pkg-card">
+      <h3>Silver Package</h3>
+      <div class="pkg-price">₹2.5L <span>onwards</span></div>
+      <ul class="pkg-features">
+        <li>Garden Venue (up to 100 guests)</li>
+        <li>Basic Floral Decor</li>
+        <li>3-Course Dinner</li>
+        <li>Wedding Cake</li>
+        <li>1 Night Honeymoon Suite</li>
+      </ul>
+      <button class="pkg-btn" onclick="location.href='contact.html'">Book Package</button>
+    </div>
+    <div class="pkg-card" style="border-top-color:#fff;">
+      <h3>Gold Package</h3>
+      <div class="pkg-price">₹5.5L <span>onwards</span></div>
+      <ul class="pkg-features">
+        <li>Ballroom Venue (up to 300 guests)</li>
+        <li>Premium Floral & Lighting</li>
+        <li>5-Course Gourmet Dinner</li>
+        <li>Live Music & DJ</li>
+        <li>2 Night Presidential Suite</li>
+      </ul>
+      <button class="pkg-btn" onclick="location.href='contact.html'">Book Package</button>
+    </div>
+    <div class="pkg-card">
+      <h3>Diamond Package</h3>
+      <div class="pkg-price">₹12L <span>onwards</span></div>
+      <ul class="pkg-features">
+        <li>Exclusive Venue (up to 600)</li>
+        <li>Designer Decor & Mandap</li>
+        <li>Unlimited Gourmet Catering</li>
+        <li>Celebrity Entertainment</li>
+        <li>Full Honeymoon Package</li>
+      </ul>
+      <button class="pkg-btn" onclick="location.href='contact.html'">Book Package</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>BHS Hotel</h4><p>Luxury hospitality since 2005.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="amenities.html">Amenities</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="spa.html">Spa</a><a href="wedding.html">Weddings</a><a href="conference.html">Conferences</a></div>
+    <div class="footer-col"><h4>Contact</h4><p>📍 123 BHS Boulevard, Hyderabad</p><p>📞 +91 98765 43210</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved.</p></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - FAQs</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+    .hero { background:var(--dark); padding:100px 60px; text-align:center; color:#fff; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:3.5rem; color:var(--gold); margin-bottom:14px; }
+    .hero p { color:#aaa; font-size:1.1rem; }
+    .section { padding:80px 60px; max-width:860px; margin:0 auto; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.2rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .faq-category { margin-bottom:40px; }
+    .faq-category h3 { font-family:'Playfair Display',serif; font-size:1.3rem; color:var(--gold); margin-bottom:16px; padding-bottom:8px; border-bottom:2px solid var(--gold); }
+    .faq-item { background:#fff; border-radius:8px; margin-bottom:12px; box-shadow:0 2px 10px rgba(0,0,0,0.06); overflow:hidden; }
+    .faq-question { padding:18px 22px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:0.97rem; color:var(--dark); transition:background 0.2s; }
+    .faq-question:hover { background:var(--light); }
+    .faq-toggle { color:var(--gold); font-size:1.4rem; font-weight:300; transition:transform 0.3s; }
+    .faq-answer { display:none; padding:0 22px 18px; color:#777; font-size:0.93rem; line-height:1.7; border-top:1px solid #eee; padding-top:14px; }
+    .faq-item.open .faq-answer { display:block; }
+    .faq-item.open .faq-toggle { transform:rotate(45deg); }
+    .contact-cta { background:var(--dark); padding:60px; text-align:center; margin:0 60px 60px; border-radius:12px; }
+    .contact-cta h2 { font-family:'Playfair Display',serif; font-size:2rem; color:#fff; margin-bottom:10px; }
+    .contact-cta p { color:#aaa; margin-bottom:24px; }
+    .contact-cta a { background:var(--gold); color:var(--dark); padding:13px 34px; text-decoration:none; border-radius:4px; font-weight:700; font-size:0.95rem; }
+    footer { background:#111; color:#aaa; padding:40px 60px 24px; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+<div class="hero">
+  <h1>Frequently Asked Questions</h1>
+  <p>Find answers to common questions about your stay at BHS Hotel</p>
+</div>
+<div class="section">
+  <div class="section-title"><h2>How Can We Help?</h2><div class="gold-line"></div></div>
+
+  <div class="faq-category">
+    <h3>🏨 Reservations & Check-In</h3>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">What are the check-in and check-out times? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Standard check-in is at 3:00 PM and check-out is at 12:00 PM. Early check-in and late check-out are available upon request, subject to availability, and may incur additional charges.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">How do I modify or cancel my reservation? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">You can modify or cancel your reservation by calling our reservations desk at +91 98765 43211 or emailing <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="186a7d6b7d6a6e796c7177766b587a706b70776c7d74367b7775">[email&#160;protected]</a>. Cancellations made 48 hours before check-in are fully refundable.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Is a deposit required at booking? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Yes, we require one night's room rate as a deposit at the time of booking. This is fully refundable for cancellations made at least 48 hours in advance.</div>
+    </div>
+  </div>
+
+  <div class="faq-category">
+    <h3>🛏️ Rooms & Amenities</h3>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Does BHS Hotel offer free WiFi? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Yes! High-speed fiber-optic WiFi is complimentary for all guests throughout the hotel — in rooms, lobbies, restaurants, and event spaces.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Is breakfast included in the room rate? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Breakfast is included in our Suite packages and certain promotional offers. Please check your booking details. Breakfast is available separately for ₹1,200 per person at our buffet.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Do you have accessible rooms for guests with disabilities? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Yes, we have specially designed accessible rooms with wider doorways, roll-in showers, and grab rails. Please inform us of any special requirements when booking.</div>
+    </div>
+  </div>
+
+  <div class="faq-category">
+    <h3>🐾 Pets & Extra Guests</h3>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Is BHS Hotel pet-friendly? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">We welcome small pets (under 10 kg) in select rooms with a ₹2,000/night pet fee. Please inform us when booking. We even have a complimentary pet amenity kit!</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Can extra beds be arranged? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Yes, extra beds can be arranged for ₹1,500/night in most room types. Children under 5 years can use existing bedding at no extra charge.</div>
+    </div>
+  </div>
+
+  <div class="faq-category">
+    <h3>🚗 Parking & Transport</h3>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Is parking available at the hotel? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Yes, we offer complimentary valet parking for all registered guests. Self-parking is also available in our multi-level garage. For day visitors, parking is ₹200/hour.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggle(this)">Do you provide airport transfers? <span class="faq-toggle">+</span></div>
+      <div class="faq-answer">Yes, we offer airport pick-up and drop-off services for ₹1,800 per trip in our luxury vehicles. Please book at least 24 hours in advance through our concierge.</div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-cta">
+  <h2>Still Have Questions?</h2>
+  <p>Our team is available 24/7 to assist you with any inquiries.</p>
+  <a href="contact.html">Contact Us →</a>
+</div>
+
+<footer><div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved. | <a href="index.html" style="color:var(--gold);text-decoration:none;">Back to Home</a></p></div></footer

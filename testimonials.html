@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Guest Reviews</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --light:#f5f0e8; --brown:#5c3d2e; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    /* BANNER */
+    .page-banner {
+      background: linear-gradient(rgba(20,20,40,0.65), rgba(20,20,40,0.65)),
+        url('https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=1400') center/cover;
+      padding:100px 60px; text-align:center; color:#fff;
+    }
+    .page-banner h1 { font-family:'Playfair Display',serif; font-size:3.5rem; margin-bottom:12px; }
+    .page-banner p { color:#ccc; font-size:1.1rem; }
+    .breadcrumb { color:var(--gold); font-size:0.9rem; margin-bottom:10px; }
+    .breadcrumb a { color:var(--gold); text-decoration:none; }
+
+    /* RATING SUMMARY */
+    .rating-summary { background:var(--dark); padding:50px 60px; display:flex; justify-content:center; gap:60px; flex-wrap:wrap; }
+    .rating-box { text-align:center; }
+    .big-score { font-family:'Playfair Display',serif; font-size:4rem; color:var(--gold); font-weight:700; line-height:1; }
+    .stars-row { color:var(--gold); font-size:1.4rem; margin:6px 0; }
+    .rating-label { color:#aaa; font-size:0.85rem; letter-spacing:1px; text-transform:uppercase; }
+    .rating-bar-section { min-width:280px; }
+    .rating-bar-section h4 { color:#fff; font-size:0.9rem; margin-bottom:14px; letter-spacing:1px; text-transform:uppercase; }
+    .bar-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+    .bar-label { color:#aaa; font-size:0.85rem; min-width:80px; }
+    .bar-track { flex:1; background:#444; border-radius:10px; height:8px; overflow:hidden; }
+    .bar-fill { height:100%; background:var(--gold); border-radius:10px; }
+    .bar-pct { color:#aaa; font-size:0.82rem; min-width:35px; text-align:right; }
+
+    /* SECTION */
+    .section { padding:80px 60px; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .section-title p { color:#888; margin-top:8px; }
+
+    /* REVIEW CARDS */
+    .reviews-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .review-card { background:#fff; border-radius:12px; padding:28px; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform 0.3s; position:relative; }
+    .review-card:hover { transform:translateY(-5px); }
+    .review-card::before { content:'"'; font-family:'Playfair Display',serif; font-size:5rem; color:rgba(201,168,76,0.15); position:absolute; top:10px; left:20px; line-height:1; }
+    .review-header { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+    .avatar { width:50px; height:50px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
+    .reviewer-name { font-weight:700; font-size:0.97rem; color:var(--dark); }
+    .reviewer-location { color:#aaa; font-size:0.82rem; }
+    .review-stars { color:var(--gold); font-size:1rem; margin-bottom:10px; }
+    .review-tag { display:inline-block; background:var(--light); color:var(--brown); font-size:0.78rem; padding:3px 12px; border-radius:20px; margin-bottom:12px; font-weight:600; }
+    .review-text { color:#666; font-size:0.92rem; line-height:1.75; font-style:italic; }
+    .review-date { color:#bbb; font-size:0.8rem; margin-top:14px; text-align:right; }
+
+    /* FEATURED REVIEW */
+    .featured-review { background:var(--dark); padding:80px 60px; }
+    .featured-review .section-title h2 { color:#fff; }
+    .featured-review .section-title p { color:#aaa; }
+    .featured-card { background:#2a2a4a; border-radius:16px; padding:50px; max-width:800px; margin:0 auto; text-align:center; border:2px solid var(--gold); }
+    .featured-card .quote { font-family:'Playfair Display',serif; font-size:1.5rem; color:#fff; line-height:1.6; font-style:italic; margin-bottom:30px; }
+    .featured-card .quote span { color:var(--gold); }
+    .featured-author { display:flex; align-items:center; justify-content:center; gap:16px; }
+    .featured-author img { width:60px; height:60px; border-radius:50%; border:3px solid var(--gold); object-fit:cover; }
+    .featured-author h4 { color:#fff; font-size:1rem; }
+    .featured-author p { color:#aaa; font-size:0.85rem; }
+    .featured-stars { color:var(--gold); font-size:1.2rem; margin-bottom:6px; }
+
+    /* WRITE REVIEW */
+    .write-review { padding:80px 60px; background:var(--light); }
+    .review-form { background:#fff; border-radius:12px; padding:40px; max-width:700px; margin:0 auto; box-shadow:0 6px 30px rgba(0,0,0,0.08); }
+    .review-form h3 { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:6px; }
+    .review-form p { color:#888; margin-bottom:24px; font-size:0.92rem; }
+    .form-row { display:flex; gap:16px; }
+    .form-group { flex:1; margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.85rem; font-weight:600; color:var(--dark); margin-bottom:6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width:100%; padding:11px 16px; border:1.5px solid #e0e0e0; border-radius:6px;
+      font-size:0.94rem; font-family:'Lato',sans-serif; background:var(--cream); transition:border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:var(--gold); }
+    .form-group textarea { height:110px; resize:vertical; }
+    .star-select { display:flex; gap:8px; font-size:1.8rem; cursor:pointer; }
+    .star-select span { color:#ddd; transition:color 0.2s; }
+    .star-select span.active { color:var(--gold); }
+    .submit-btn { background:var(--dark); color:#fff; width:100%; padding:13px; border:none; border-radius:6px; font-size:1rem; font-weight:700; cursor:pointer; letter-spacing:1px; transition:background 0.3s; margin-top:6px; }
+    .submit-btn:hover { background:var(--gold); color:var(--dark); }
+    .success-msg { display:none; background:#d4edda; color:#155724; padding:14px 18px; border-radius:6px; margin-bottom:16px; font-size:0.93rem; }
+
+    /* STATS */
+    .stats-row { display:flex; justify-content:space-around; background:var(--dark); padding:40px 60px; flex-wrap:wrap; gap:20px; }
+    .stat { text-align:center; }
+    .stat-num { font-family:'Playfair Display',serif; font-size:2.6rem; color:var(--gold); font-weight:700; }
+    .stat-label { color:#aaa; font-size:0.82rem; letter-spacing:2px; text-transform:uppercase; }
+
+    footer { background:#111; color:#aaa; padding:50px 60px 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-bottom:40px; }
+    .footer-col h4 { color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:16px; text-transform:uppercase; }
+    .footer-col a { font-size:0.9rem; color:#888; text-decoration:none; display:block; line-height:1.9; }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-col p { font-size:0.9rem; color:#888; line-height:1.9; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<!-- BANNER -->
+<div class="page-banner">
+  <p class="breadcrumb"><a href="index.html">Home</a> › Guest Reviews</p>
+  <h1>Guest Reviews</h1>
+  <p>Real experiences from our cherished guests around the world</p>
+</div>
+
+<!-- RATING SUMMARY -->
+<div class="rating-summary">
+  <div class="rating-box">
+    <div class="big-score">4.9</div>
+    <div class="stars-row">★★★★★</div>
+    <div class="rating-label">Overall Rating</div>
+    <div style="color:#aaa;font-size:0.85rem;margin-top:6px;">Based on 2,480 reviews</div>
+  </div>
+  <div class="rating-bar-section">
+    <h4>Category Ratings</h4>
+    <div class="bar-row"><span class="bar-label">Cleanliness</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span class="bar-pct">4.9</span></div>
+    <div class="bar-row"><span class="bar-label">Service</span><div class="bar-track"><div class="bar-fill" style="width:98%"></div></div><span class="bar-pct">4.9</span></div>
+    <div class="bar-row"><span class="bar-label">Dining</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span class="bar-pct">4.7</span></div>
+    <div class="bar-row"><span class="bar-label">Location</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><span class="bar-pct">4.8</span></div>
+    <div class="bar-row"><span class="bar-label">Value</span><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-pct">4.6</span></div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div class="section">
+  <div class="section-title">
+    <h2>What Our Guests Say</h2>
+    <div class="gold-line"></div>
+    <p>Honest words from people who experienced the BHS difference</p>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-header">
+        <img class="avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100" alt="Guest">
+        <div>
+          <div class="reviewer-name">Arjun Kapoor</div>
+          <div class="reviewer-location">📍 Mumbai</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-tag">Presidential Suite</span>
+      <p class="review-text">Stayed in the Presidential Suite for our anniversary. The butler service, the jacuzzi, the view — everything was absolutely perfect. BHS Hotel has raised the bar for luxury in India!</p>
+      <div class="review-date">October 2024</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <img class="avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Guest">
+        <div>
+          <div class="reviewer-name">Priya Sharma</div>
+          <div class="reviewer-location">📍 Bengaluru</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-tag">Spa & Wellness</span>
+      <p class="review-text">The spa experience was out of this world. The Ayurvedic massage left me completely rejuvenated. The therapist was so skilled and the ambiance was pure bliss. I'll be back!</p>
+      <div class="review-date">September 2024</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <img class="avatar" src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=100" alt="Guest">
+        <div>
+          <div class="reviewer-name">Rohit Mehta</div>
+          <div class="reviewer-location">📍 Delhi</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-tag">Business Stay</span>
+      <p class="review-text">Stayed here for a week-long conference. The business center, fast WiFi, and the excellent food kept me productive. The staff went out of their way to make me feel at home.</p>
+      <div class="review-date">August 2024</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100" alt="Guest">
+        <div>
+          <div class="reviewer-name">Sneha Rao</div>
+          <div class="reviewer-location">📍 Hyderabad</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-tag">Family Stay</span>
+      <p class="review-text">Brought my family for the Diwali weekend. Kids loved the pool and the Kids Club. The family suite was spacious and cozy. Honestly the best hotel experience we've had in years!</p>
+      <div class="review-date">November 2024</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <img class="avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="Guest">
+        <div>
+          <div class="reviewer-name">Vikram Nair</div>
+          <div class="reviewer-location">📍 Chennai</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-tag">Dining</span>
+      <p class="review-text">The Grand Spice restaurant is simply extraordinary. Chef Vikram's dishes are works of art. We had the lamb raan and truffle risotto — both were flawless. Highly recommended!</p>
+      <div class="review-date">October 2024</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <img class="avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100" alt="Guest">
+        <div>
+          <div class="reviewer-name">Ananya Singh</div>
+          <div class="reviewer-location">📍 Pune</div>
+        </div>
+      </div>
+      <div class="review-stars">★★★★★</div>
+      <span class="review-tag">Wedding</span>
+      <p class="review-text">We had our wedding reception at The Grand Ballroom. The team made our dream come true! Every detail was perfect — the flowers, the food, the lighting. Our guests were absolutely wowed!</p>
+      <div class="review-date">September 2024</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div class="featured-review">
+  <div class="section-title">
+    <h2>Guest of the Month</h2>
+    <div class="gold-line"></div>
+    <p>A special review that touched our hearts</p>
+  </div>
+  <div class="featured-card">
+    <div class="featured-stars">★★★★★</div>
+    <p class="quote">"BHS Hotel is not just a place to sleep — it is a <span>sanctuary</span>. From the moment I arrived, every staff member greeted me by name. The food, the spa, the views — it all felt like a dream. I've stayed in 5-star hotels across the world, and BHS stands <span>above them all</span>."</p>
+    <div class="featured-author">
+      <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100" alt="Featured Guest">
+      <div>
+        <div class="featured-stars" style="font-size:0.9rem;margin-bottom:2px;">★★★★★</div>
+        <h4>Rajesh Khanna</h4>
+        <p>Travel Blogger | Visited 47 Countries</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat"><div class="stat-num">2,480</div><div class="stat-label">Total Reviews</div></div>
+  <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Would Recommend</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Awards Won</div></div>
+</div>
+
+<!-- WRITE REVIEW -->
+<div class="write-review">
+  <div class="section-title">
+    <h2>Share Your Experience</h2>
+    <div class="gold-line"></div>
+    <p>We'd love to hear about your stay at BHS Hotel</p>
+  </div>
+  <div class="review-form">
+    <h3>Write a Review</h3>
+    <p>Your feedback helps us serve our guests better.</p>
+    <div id="successMsg" class="success-msg">🌟 Thank you! Your review has been submitted successfully.</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="rname" placeholder="Rahul Sharma">
+      </div>
+      <div class="form-group">
+        <label>City</label>
+        <input type="text" placeholder="Hyderabad">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Room / Service Stayed In</label>
+      <select>
+        <option>Deluxe Room</option>
+        <option>Junior Suite</option>
+        <option>Presidential Suite</option>
+        <option>Spa & Wellness</option>
+        <option>Dining</option>
+        <option>Wedding / Event</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Your Rating</label>
+      <div class="star-select" id="starSelect">
+        <span onclick="setStars(1)">★</span>
+        <span onclick="setStars(2)">★</span>
+        <span onclick="setStars(3)">★</span>
+        <span onclick="setStars(4)">★</span>
+        <span onclick="setStars(5)">★</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your Review</label>
+      <textarea id="rtext" placeholder="Tell us about your experience at BHS Hotel..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="submitReview()">Submit Review ✨</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>BHS Hotel</h4>
+      <p>Luxury hospitality since 2005.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="dining.html">Dining</a>
+      <a href="amenities.html">Amenities</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="spa.html">Spa</a>
+      <a href="wedding.html">Weddings</a>
+      <a href="conference.html">Conferences</a>
+      <a href="offers.html">Special Offers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📍 123 BHS Boulevard, Hyderabad</p>
+      <p>📞 +91 98765 43210</p>
+      <p>✉️ info@bhshotel.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 BHS Hotel. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  let selectedStars = 0;
+
+  function setStars(n) {
+    selectedStars = n;
+    const stars = document.querySelectorAll('#starSelect span');
+    stars.forEach((s, i) => {
+      s.classList.toggle('active', i < n);
+    });
+  }
+
+  function submitReview() {
+    const name = document.getElementById('rname').value;
+    const text = document.getElementById('rtext').value;
+    if (!name || !text) { alert('Please fill in your name and review.'); return; }
+    if (selectedStars === 0) { alert('Please select a star rating.'); return; }
+    document.getElementById('successMsg').style.display = 'block';
+    setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 5000);
+    document.getElementById('rname').value = '';
+    document.getElementById('rtext').value = '';
+    setStars(0);
+  }
+</script>
+</body>
+</html>

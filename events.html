@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Events</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+    .hero { background:linear-gradient(rgba(10,10,25,0.6),rgba(10,10,25,0.6)),url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1400') center/cover; padding:120px 60px; text-align:center; color:#fff; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:3.8rem; margin-bottom:14px; }
+    .hero p { color:#ddd; font-size:1.1rem; }
+    .section { padding:80px 60px; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .section-title p { color:#888; margin-top:8px; }
+    .events-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+    .event-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform 0.3s; }
+    .event-card:hover { transform:translateY(-5px); }
+    .event-card img { width:100%; height:200px; object-fit:cover; }
+    .event-date { background:var(--gold); color:var(--dark); text-align:center; padding:10px; font-weight:700; font-size:0.95rem; }
+    .event-body { padding:22px; }
+    .event-body h3 { font-family:'Playfair Display',serif; font-size:1.2rem; margin-bottom:8px; }
+    .event-body p { color:#777; font-size:0.9rem; line-height:1.6; margin-bottom:12px; }
+    .event-meta { font-size:0.82rem; color:#aaa; margin-bottom:14px; }
+    .reg-btn { background:var(--dark); color:#fff; padding:9px 22px; border:none; border-radius:4px; cursor:pointer; transition:background 0.3s; }
+    .reg-btn:hover { background:var(--gold); color:var(--dark); }
+    footer { background:#111; color:#aaa; padding:40px 60px 24px; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+<div class="hero">
+  <h1>Upcoming Events</h1>
+  <p>Exciting happenings at BHS Hotel — join us for memorable experiences!</p>
+</div>
+<div class="section">
+  <div class="section-title"><h2>Events Calendar</h2><div class="gold-line"></div><p>Don't miss out on these exclusive events</p></div>
+  <div class="events-grid">
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600" alt="Wine">
+      <div class="event-date">📅 November 15, 2024</div>
+      <div class="event-body">
+        <h3>Wine & Dine Evening</h3>
+        <p>An exclusive 5-course dinner paired with fine wines from France, Italy, and Australia, hosted by our sommelier.</p>
+        <div class="event-meta">🕗 7:00 PM | 📍 The Grand Spice | 👥 50 seats</div>
+        <button class="reg-btn" onclick="location.href='contact.html'">Register Now</button>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Yoga">
+      <div class="event-date">📅 Every Sunday</div>
+      <div class="event-body">
+        <h3>Sunrise Yoga Retreat</h3>
+        <p>Start your Sunday with a guided sunrise yoga session on our rooftop terrace followed by a healthy brunch.</p>
+        <div class="event-meta">🕗 6:30 AM | 📍 Rooftop Terrace | 👥 20 spots</div>
+        <button class="reg-btn" onclick="location.href='contact.html'">Register Now</button>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600" alt="Music">
+      <div class="event-date">📅 December 31, 2024</div>
+      <div class="event-body">
+        <h3>New Year's Eve Gala</h3>
+        <p>Ring in the new year with a spectacular gala — live music, fireworks, gourmet dinner, and unlimited drinks.</p>
+        <div class="event-meta">🕗 8:00 PM | 📍 Grand Ballroom | 👥 300 seats</div>
+        <button class="reg-btn" onclick="location.href='contact.html'">Reserve Table</button>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1567529692333-de9fd6772897?w=600" alt="Chef">
+      <div class="event-date">📅 Every Saturday</div>
+      <div class="event-body">
+        <h3>Chef's Masterclass</h3>
+        <p>Learn secret recipes from our Executive Chef Vikram Rao in a hands-on cooking class. Certificate included.</p>
+        <div class="event-meta">🕐 3:00 PM | 📍 BHS Kitchen | 👥 12 students</div>
+        <button class="reg-btn" onclick="location.href='contact.html'">Register Now</button>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600" alt="Spa Day">
+      <div class="event-date">📅 First Monday</div>
+      <div class="event-body">
+        <h3>Wellness Monday</h3>
+        <p>A full day of spa treatments, meditation, detox juices, and nutrition consultation at 30% off regular price.</p>
+        <div class="event-meta">🕗 9:00 AM – 6:00 PM | 📍 BHS Spa</div>
+        <button class="reg-btn" onclick="location.href='contact.html'">Book Spot</button>
+      </div>
+    </div>
+    <div class="event-card">
+      <img src="https://images.unsplash.com/photo-1513279922550-250c2129b13a?w=600" alt="Jazz">
+      <div class="event-date">📅 Every Friday</div>
+      <div class="event-body">
+        <h3>Friday Jazz Nights</h3>
+        <p>Unwind every Friday evening with live jazz music, crafted cocktails, and tapas at our Sky Bar.</p>
+        <div class="event-meta">🕗 8:00 PM | 📍 Sky Bar | 👥 Open to all</div>
+        <button class="reg-btn" onclick="location.href='contact.html'">Reserve Seat</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer><div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved. | <a href="index.html" style="color:var(--gold);text-decoration:none;">Back to Home</a></p></div></footer>
+</body>
+</html>

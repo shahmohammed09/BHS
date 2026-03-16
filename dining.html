@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BHS Hotel - Dining</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    :root { --gold:#C9A84C; --dark:#1a1a2e; --cream:#fdf6ec; --brown:#5c3d2e; --light:#f5f0e8; }
+    body { font-family:'Lato',sans-serif; background:var(--cream); color:var(--dark); }
+
+        nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 30px;
+      position:sticky; top:0; z-index:999;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:8px;
+    }
+    .logo { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--gold); letter-spacing:4px; }
+    .nav-links { display:flex; gap:10px; list-style:none; flex-wrap:wrap; align-items:center; }
+    .nav-links a { color:#fff; text-decoration:none; font-size:0.8rem; letter-spacing:0.5px; transition:color 0.3s; padding:3px 1px; white-space:nowrap; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-btn { background:var(--gold); color:var(--dark); padding:9px 18px; border:none; font-weight:700; cursor:pointer; border-radius:4px; font-size:0.85rem; white-space:nowrap; }
+
+    .page-banner {
+      background: linear-gradient(rgba(10,10,20,0.65), rgba(10,10,20,0.65)),
+        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400') center/cover;
+      padding:100px 60px; text-align:center; color:#fff;
+    }
+    .page-banner h1 { font-family:'Playfair Display',serif; font-size:3.5rem; margin-bottom:12px; }
+    .page-banner p { color:#ccc; font-size:1.1rem; }
+    .breadcrumb { color:var(--gold); font-size:0.9rem; margin-bottom:10px; }
+    .breadcrumb a { color:var(--gold); text-decoration:none; }
+
+    .section { padding:80px 60px; }
+    .section-title { text-align:center; margin-bottom:50px; }
+    .section-title h2 { font-family:'Playfair Display',serif; font-size:2.4rem; }
+    .gold-line { width:60px; height:3px; background:var(--gold); margin:12px auto; }
+    .section-title p { color:#888; margin-top:8px; }
+
+    .restaurant-card { display:flex; gap:50px; align-items:center; margin-bottom:70px; flex-wrap:wrap; }
+    .restaurant-card.reverse { flex-direction:row-reverse; }
+    .rest-img { flex:1; min-width:280px; border-radius:12px; overflow:hidden; position:relative; }
+    .rest-img img { width:100%; height:380px; object-fit:cover; }
+    .rest-badge { position:absolute; top:20px; left:20px; background:var(--gold); color:var(--dark); font-weight:700; padding:6px 16px; border-radius:20px; font-size:0.85rem; letter-spacing:1px; }
+    .rest-info { flex:1; min-width:280px; }
+    .rest-info h2 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:8px; }
+    .cuisine-tag { color:var(--gold); font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:16px; }
+    .rest-info p { color:#777; line-height:1.8; margin-bottom:20px; font-size:0.97rem; }
+    .rest-hours { background:var(--light); padding:16px 20px; border-radius:8px; margin-bottom:20px; }
+    .rest-hours strong { color:var(--dark); font-size:0.9rem; }
+    .rest-hours p { color:#666; font-size:0.88rem; margin:4px 0 0; }
+    .reserve-btn { background:var(--dark); color:#fff; padding:12px 30px; border:none; border-radius:4px; cursor:pointer; font-size:0.95rem; letter-spacing:1px; transition:background 0.3s; }
+    .reserve-btn:hover { background:var(--gold); color:var(--dark); }
+
+    .menu-highlight { background:var(--dark); padding:80px 60px; }
+    .menu-highlight .section-title h2 { color:var(--cream); }
+    .menu-highlight .section-title p { color:#aaa; }
+    .menu-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+    .menu-item { background:#2a2a4a; border-radius:10px; overflow:hidden; transition:transform 0.3s; }
+    .menu-item:hover { transform:translateY(-4px); }
+    .menu-item img { width:100%; height:180px; object-fit:cover; }
+    .menu-body { padding:16px; }
+    .menu-body h4 { color:#fff; font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:6px; }
+    .menu-body p { color:#aaa; font-size:0.85rem; line-height:1.5; margin-bottom:10px; }
+    .menu-price { color:var(--gold); font-weight:700; font-size:1rem; }
+
+    footer { background:#111; color:#aaa; padding:50px 60px 30px; }
+    .footer-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; margin-bottom:40px; }
+    .footer-col h4 { color:var(--gold); font-size:1rem; letter-spacing:2px; margin-bottom:16px; text-transform:uppercase; }
+    .footer-col a { font-size:0.9rem; color:#888; text-decoration:none; display:block; line-height:1.9; }
+    .footer-col a:hover { color:var(--gold); }
+    .footer-col p { font-size:0.9rem; color:#888; line-height:1.9; }
+    .footer-bottom { border-top:1px solid #333; padding-top:20px; text-align:center; font-size:0.85rem; color:#555; }
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">BHS</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="rooms.html">Rooms</a></li>
+    <li><a href="amenities.html">Amenities</a></li>
+    <li><a href="dining.html">Dining</a></li>
+    <li><a href="spa.html">Spa</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="wedding.html">Weddings</a></li>
+    <li><a href="conference.html">Conference</a></li>
+    <li><a href="offers.html">Offers</a></li>
+    <li><a href="testimonials.html">Reviews</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-btn" onclick="location.href='booking.html'">Book Now</button>
+</nav>
+
+<div class="page-banner">
+  <p class="breadcrumb"><a href="index.html">Home</a> › Dining</p>
+  <h1>Fine Dining Experience</h1>
+  <p>A culinary journey crafted by world-class chefs</p>
+</div>
+
+<div class="section">
+  <div class="section-title">
+    <h2>Our Restaurants & Bars</h2>
+    <div class="gold-line"></div>
+    <p>Five unique dining destinations under one roof</p>
+  </div>
+
+  <div class="restaurant-card">
+    <div class="rest-img">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700" alt="The Grand Spice">
+      <span class="rest-badge">🌟 Signature</span>
+    </div>
+    <div class="rest-info">
+      <div class="cuisine-tag">✦ Indian Fine Dining ✦</div>
+      <h2>The Grand Spice</h2>
+      <p>Our flagship restaurant celebrates the rich culinary heritage of India. Chef Vikram Rao presents contemporary takes on classic dishes using locally sourced ingredients and heirloom spices.</p>
+      <div class="rest-hours">
+        <strong>🕐 Hours</strong>
+        <p>Lunch: 12:30 PM – 3:00 PM &nbsp;|&nbsp; Dinner: 7:00 PM – 11:00 PM</p>
+      </div>
+      <button class="reserve-btn">Reserve a Table</button>
+    </div>
+  </div>
+
+  <div class="restaurant-card reverse">
+    <div class="rest-img">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700" alt="Blu Horizon">
+    </div>
+    <div class="rest-info">
+      <div class="cuisine-tag">✦ Mediterranean & Continental ✦</div>
+      <h2>Blu Horizon</h2>
+      <p>Perched on the rooftop, Blu Horizon serves Mediterranean and continental cuisine with a panoramic city view. The perfect spot for a romantic dinner or celebrating a special occasion.</p>
+      <div class="rest-hours">
+        <strong>🕐 Hours</strong>
+        <p>Dinner Only: 7:00 PM – 11:30 PM (Closed Mondays)</p>
+      </div>
+      <button class="reserve-btn">Reserve a Table</button>
+    </div>
+  </div>
+
+  <div class="restaurant-card">
+    <div class="rest-img">
+      <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=700" alt="Sky Bar">
+      <span class="rest-badge">🍸 Rooftop Bar</span>
+    </div>
+    <div class="rest-info">
+      <div class="cuisine-tag">✦ Cocktails & Tapas ✦</div>
+      <h2>Sky Bar & Lounge</h2>
+      <p>The most stylish bar in the city — crafted cocktails, fine whiskeys, and tapas served against a dazzling skyline. Live DJ every Friday and Saturday night.</p>
+      <div class="rest-hours">
+        <strong>🕐 Hours</strong>
+        <p>Evening: 5:00 PM – 1:00 AM (Daily)</p>
+      </div>
+      <button class="reserve-btn">Make a Reservation</button>
+    </div>
+  </div>
+</div>
+
+<div class="menu-highlight">
+  <div class="section-title">
+    <h2>Chef's Signature Dishes</h2>
+    <div class="gold-line"></div>
+    <p>A taste of what awaits you</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400" alt="Dish 1">
+      <div class="menu-body">
+        <h4>Lamb Raan</h4>
+        <p>Slow-roasted lamb with aromatic spices, served with saffron rice.</p>
+        <div class="menu-price">₹1,800</div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400" alt="Dish 2">
+      <div class="menu-body">
+        <h4>Grilled Sea Bass</h4>
+        <p>Fresh sea bass with herb butter, roasted vegetables & lemon beurre blanc.</p>
+        <div class="menu-price">₹2,200</div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=400" alt="Dish 3">
+      <div class="menu-body">
+        <h4>Truffle Risotto</h4>
+        <p>Creamy Arborio rice with black truffle shavings and aged Parmesan.</p>
+        <div class="menu-price">₹1,600</div>
+      </div>
+    </div>
+    <div class="menu-item">
+      <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400" alt="Dessert">
+      <div class="menu-body">
+        <h4>Gold Leaf Gulab Jamun</h4>
+        <p>Classic Indian dessert elevated with real gold leaf and rose water.</p>
+        <div class="menu-price">₹650</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>BHS Hotel</h4><p>Luxury hospitality since 2005.</p></div>
+    <div class="footer-col"><h4>Quick Links</h4><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="dining.html">Dining</a><a href="amenities.html">Amenities</a></div>
+    <div class="footer-col"><h4>Services</h4><a href="spa.html">Spa</a><a href="wedding.html">Weddings</a><a href="conference.html">Conferences</a></div>
+    <div class="footer-col"><h4>Contact</h4><p>📍 123 BHS Boulevard, Hyderabad</p><p>📞 +91 98765 43210</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 BHS Hotel. All rights reserved.</p></div>
+</footer>
+</body>
+</html>
